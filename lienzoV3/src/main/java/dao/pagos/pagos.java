@@ -18,6 +18,13 @@ public class pagos {
 		this.nota = nota;
 	}
 	
+	public pagos(long monto_centavos, LocalDate fecha_de_abono, String tipo_de_abono, String nota) {
+		this.monto_centavos = monto_centavos;
+		this.fecha_de_abono = fecha_de_abono;
+		this.tipo_de_abono = tipo_de_abono;
+		this.nota = nota;
+	}
+	
 	public int getId_pago() {
 		return id_pago;
 	}
