@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="700.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="interfaze.controladores.PrincipalController">
+
+   <top>
+      <VBox>
+         <children>
+            <MenuBar>
+               <menus>
+                  <Menu mnemonicParsing="false" text="Archivo">
+                     <items>
+                        <MenuItem mnemonicParsing="false" onAction="#onCerrar" text="Salir" />
+                     </items>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Ayuda">
+                     <items>
+                        <MenuItem mnemonicParsing="false" onAction="#onAcercaDe" text="Acerca de" />
+                     </items>
+                  </Menu>
+               </menus>
+            </MenuBar>
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="barra-superior">
+               <padding>
+                  <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
+               </padding>
+               <children>
+                  <Label styleClass="titulo-app" text="Gestión de Artista" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblUsuario" styleClass="badge-usuario" text="Usuario: ada" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <left>
+      <VBox alignment="TOP_CENTER" prefWidth="190.0" spacing="10.0" styleClass="menu-lateral">
+         <padding>
+            <Insets bottom="15.0" left="12.0" right="12.0" top="15.0" />
+         </padding>
+         <children>
+            <MenuButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-menu" text="Comisiones">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#onPagos" text="Pagos" />
+                  <MenuItem mnemonicParsing="false" onAction="#onCategorias" text="Categorías" />
+                  <MenuItem mnemonicParsing="false" onAction="#onServicios" text="Servicios" />
+               </items>
+               <cursor><Cursor fx:constant="HAND" /></cursor>
+            </MenuButton>
+
+            <Button fx:id="btnClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClientes" prefHeight="36.0" styleClass="btn-menu" text="Clientes">
+               <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+
+            <Button fx:id="btnTrabajos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onMisTrabajos" prefHeight="36.0" styleClass="btn-menu" text="Mis Trabajos">
+               <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+
+            <Button fx:id="btnVentas" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onVentas" prefHeight="36.0" styleClass="btn-menu" text="Ventas">
+               <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+
+            <Button fx:id="btnInventario" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onInventario" prefHeight="36.0" styleClass="btn-menu" text="Inventario">
+               <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+
+            <Button fx:id="btnReportes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onReportes" prefHeight="36.0" styleClass="btn-menu" text="Reportes">
+               <cursor><Cursor fx:constant="HAND" /></cursor>
+            </Button>
+         </children>
+      </VBox>
+   </left>
+
+   <center>
+      <ScrollPane fx:id="scrollCentral" fitToHeight="true" fitToWidth="true" styleClass="area-central" />
+   </center>
+</BorderPane>

@@ -1,0 +1,32 @@
+.barra-superior {
+    -fx-background-color: #2b2d42;
+}
+.titulo-app {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.badge-usuario {
+    -fx-text-fill: white;
+    -fx-background-color: #8d99ae;
+    -fx-padding: 4 12 4 12;
+    -fx-background-radius: 12;
+}
+.menu-lateral {
+    -fx-background-color: #edf2f4;
+}
+.btn-menu {
+    -fx-background-color: #2b2d42;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+.btn-menu:hover {
+    -fx-background-color: #ef233c;
+}
+.area-central {
+    -fx-background-color: white;
+}
+.titulo-seccion {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
