@@ -10,7 +10,7 @@ public class comisiones {
 	private String nombre_comision;
 	private long precio_centavos;
 	private String descripcion;
-	private LocalDate fechae_entrega;
+	private LocalDate fecha_entrega;
 	private LocalDate fecha_registro;
 	private String estado;
 	private int numero_cuotas;
@@ -59,11 +59,11 @@ public class comisiones {
 	public void setDescripcion(String descripcion) {
 		this.descripcion = descripcion;
 	}
-	public LocalDate getFechae_entrega() {
-		return fechae_entrega;
+	public LocalDate getFecha_entrega() {
+		return fecha_entrega;
 	}
-	public void setFechae_entrega(LocalDate fechae_entrega) {
-		this.fechae_entrega = fechae_entrega;
+	public void setFecha_entrega(LocalDate fechae_entrega) {
+		this.fecha_entrega = fechae_entrega;
 	}
 	public LocalDate getFecha_registro() {
 		return fecha_registro;
