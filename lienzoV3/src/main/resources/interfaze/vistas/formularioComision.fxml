@@ -6,21 +6,20 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="356.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<fx:root fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="356.0" type="AnchorPane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="interfaze.controladores.fRegistroUsuario">
    <children>
-      <Button id="btnCancelar" layoutX="39.0" layoutY="332.0" mnemonicParsing="false" text="Cancelar" />
-      <Button id="btnConf" layoutX="242.0" layoutY="332.0" mnemonicParsing="false" text="Confirmar" />
+      <Button id="btnCancelar" fx:id="btnCancelar" layoutX="39.0" layoutY="332.0" mnemonicParsing="false" text="Cancelar" />
+      <Button id="btnConf" fx:id="btnConf" layoutX="242.0" layoutY="332.0" mnemonicParsing="false" onAction="#onCreateUsuario" text="Confirmar" />
       <Label id="lblIngNomUsuario" layoutX="39.0" layoutY="111.0" text="Ingrese nombre de usuario" />
-      <TextField id="txtFIngresarUsuario" layoutX="39.0" layoutY="140.0" prefHeight="27.0" prefWidth="277.0" />
+      <TextField id="txtFIngresarUsuario" fx:id="txtFIngresarUsuario" layoutX="39.0" layoutY="140.0" prefHeight="27.0" prefWidth="277.0" />
       <Label id="lblIngContrasena" layoutX="39.0" layoutY="182.0" text="Ingrese contraseña" />
-      <TextField id="txtFcontrasena" layoutX="39.0" layoutY="211.0" prefHeight="27.0" prefWidth="277.0" />
+      <TextField id="txtFcontrasena" fx:id="txtFcontrasena" layoutX="39.0" layoutY="211.0" prefHeight="27.0" prefWidth="277.0" />
       <Label id="lblTituloRegUsuario" layoutX="70.0" layoutY="40.0" text="Registro de usuarios">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
       <Label id="lblConfContrasena" layoutX="39.0" layoutY="250.0" text="Confirme su contraseña" />
-      <TextField id="txtFConfContrasena" layoutX="39.0" layoutY="279.0" prefHeight="27.0" prefWidth="277.0" />
+      <TextField id="txtFConfContrasena" fx:id="txtFConfContrasena" layoutX="39.0" layoutY="279.0" prefHeight="27.0" prefWidth="277.0" />
    </children>
-</AnchorPane>
+</fx:root>

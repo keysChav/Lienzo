@@ -16,7 +16,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         // Reemplaza "TuVista.fxml" por el nombre exacto de tu archivo FXML
         URL rutaFxml = Objects.requireNonNull(
-            getClass().getResource("/interfaze/vistas/Principal.fxml"),
+            getClass().getResource("/interfaze/vistas/formularioComision.fxml"),
             "No se encontró el archivo FXML en /interfaze/vista/"
         );
 
