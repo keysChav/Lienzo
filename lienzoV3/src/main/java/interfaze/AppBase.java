@@ -6,14 +6,24 @@ import java.awt.BorderLayout;
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
+
+import interfaze.modulos.barraLateral;
+import interfaze.modulos.encabezado;
+import interfaze.modulos.paginaPrincipal;
+import interfaze.modulos.Pcentral.comisiones;
+
 import javax.swing.JMenuItem;
 import java.awt.Dimension;
+import java.awt.Component;
+import net.miginfocom.swing.MigLayout;
+import java.awt.FlowLayout;
 
 public class AppBase extends JFrame{
 	public AppBase() {
+		setSize(new Dimension(1200, 800));
+		getContentPane().setPreferredSize(new Dimension(1200, 800));
 		setTitle("Liezo");
-		setSize(new Dimension(1000, 600));
-		setPreferredSize(new Dimension(1000, 600));
+		setPreferredSize(new Dimension(1200, 600));
 		setMinimumSize(new Dimension(400, 300));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
@@ -35,11 +45,23 @@ public class AppBase extends JFrame{
 		JMenu mnNewMenu_2 = new JMenu("New menu");
 		menuBar.add(mnNewMenu_2);
 		
+		JMenu mnNewMenu_1 = new JMenu("New menu");
+		menuBar.add(mnNewMenu_1);
+		
+		JMenu mnNewMenu_3 = new JMenu("New menu");
+		menuBar.add(mnNewMenu_3);
+		
+		JMenu mnNewMenu_4 = new JMenu("New menu");
+		menuBar.add(mnNewMenu_4);
+		
 		JPanel PanelEste = new JPanel();
 		getContentPane().add(PanelEste, BorderLayout.WEST);
+		PanelEste.add(new barraLateral());
 		
 		JPanel panelNorte = new JPanel();
 		getContentPane().add(panelNorte, BorderLayout.NORTH);
+		panelNorte.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		panelNorte.add(new encabezado());
 		
 		JPanel panelSur = new JPanel();
 		getContentPane().add(panelSur, BorderLayout.SOUTH);
@@ -49,8 +71,10 @@ public class AppBase extends JFrame{
 		
 		JPanel panelCentro = new JPanel();
 		getContentPane().add(panelCentro, BorderLayout.CENTER);
-		
+		panelCentro.add(new paginaPrincipal());
 	}
+	
+	
 	
 	public static void main(String[] args) {
 		AppBase appInicio = new AppBase();
