@@ -1,93 +1,112 @@
 package interfaze.modulos;
 
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
-import javax.swing.GroupLayout;
-import javax.swing.GroupLayout.Alignment;
-import javax.swing.JButton;
-import net.miginfocom.swing.MigLayout;
-import javax.swing.JComboBox;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.awt.Component;
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
+
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.border.LineBorder;
+
+import net.miginfocom.swing.MigLayout;
 
 public class barraLateral extends JPanel {
 	
 	private ArrayList<Component> botones;
-	private JButton btnNewButton_1;
-	private JButton btnNewButton_2;
-	private JButton btnNewButton_3;
-	private JButton btnNewButton_4;
+	private JButton btnClientes;
+	private JButton btnMateriales;
+	private JButton btnObras;
+	private JButton btnProductos;
 	private JButton btnComisiones;
-	MigLayout migLayout;
-	JPanel koala;
+	private MigLayout migLayout;
+	private JPanel opComisiones;
+	private boolean encendido = false;
 	
 	public barraLateral() {
 		
 		this.botones = new ArrayList<Component>();
 		
-		migLayout = new MigLayout("", "[157.00,grow]", "[30.00px][30.00px][30.00px][30.00px][30.00px]");
+		migLayout = new MigLayout("", "[157.00,grow]", "[30.00px][30.00px][30.00px][30.00px]");
 		setLayout(migLayout);
 		
 		btnComisiones = new JButton("Comisiones");
+		btnComisiones.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnComisiones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				SwingUtilities.invokeLater(runAddOpciones());
-				
+				SwingUtilities.invokeLater(reloadPanel());
 			}
 		});
-		add(btnComisiones, "cell 0 0,grow");
 		
-		btnNewButton_1 = new JButton("New button");
-		add(btnNewButton_1, "cell 0 1,grow");
+		btnClientes = new JButton("Clientes");
+		btnClientes.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		
-		btnNewButton_2 = new JButton("New button");
-		add(btnNewButton_2, "cell 0 2,grow");
+		btnMateriales = new JButton("Materiales");
+		btnMateriales.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		
-		btnNewButton_3 = new JButton("New button");
-		add(btnNewButton_3, "cell 0 3,grow");
+		btnObras = new JButton("Obras");
+		btnObras.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		
-		btnNewButton_4 = new JButton("New button");
-		add(btnNewButton_4, "cell 0 4,grow");
+		btnProductos = new JButton("Productos");
+		btnProductos.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		
-		//botones.add(btnComisiones);
-		
-		botones.add(btnNewButton_1);
-		botones.add(btnNewButton_2);
-		botones.add(btnNewButton_3);
-		botones.add(btnNewButton_4);
-		
+		botones.add(btnClientes);
+		botones.add(btnMateriales);
+		botones.add(btnObras);
+		botones.add(btnProductos);
+		opcionesDeComisiones();
+		crearPanel();
 		
 	}
 	
-	public void addOpcciones(MigLayout migLayout ,ArrayList<Component> botones) {
-		
-		int i = 0;
-		int j = 5;
-		
-		koala = new JPanel();
-		JButton btn = new JButton();
-		
-		koala.setLayout(new MigLayout("", "[157.00,grow]", "[30.00px][30.00px][30.00px][30.00px][30.00px]"));
-		koala.add(btn,"cell 0 0,grow");
-		koala.setVisible(true);
-		
-		add(koala,"cell 0 1,grow");
-		
-			while(i<botones.size()) {
-				add(botones.get(i), "cell 0 "+j+",grow");
-				System.out.println("Boton Añadido a la "+"cell 0 "+j+",grow");
-				i++;
-				j++;
+	public void crearPanel() {
+		removeAll();
+		revalidate();
+		add(btnComisiones,"cell 0 0,grow");
+		if(encendido) {
+			//System.out.println(encendido);
+			add(opComisiones,"cell 0 1,grow");
+			int pos = 2;
+			for(Component c : botones) {
+				add(c,"cell 0 "+pos+",grow");
+				pos++;
 			}
+			opComisiones.setVisible(true);
+			encendido = false;	
+		}else if(encendido == false) {
+			//System.out.println(encendido);
+			int pos = 1;
+			for(Component c : botones) {
+				repaint();
+				add(c,"cell 0 "+pos+",grow");
+				pos++;
+			}
+			opComisiones.setVisible(false);
+			encendido = true;
+		}
+		repaint();
 	}
-		
-	public Runnable runAddOpciones() {
-		return () -> addOpcciones(migLayout, botones);
-		
+	
+	
+	public void opcionesDeComisiones() {
+		opComisiones = new JPanel();
+		opComisiones.setBorder(new LineBorder(new Color(0, 255, 255)));
+		MigLayout miglayout = new MigLayout("", "[70.00,grow]", "[30.00px][30.00px][30.00px][30.00px]");
+		opComisiones.setLayout(miglayout);
+		//JButton btnOpcion1 = new JButton("Hola que hace");
+		JButton btnOpcion2 = new JButton("Pagos");
+		btnOpcion2.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		//opComisiones.add(btnOpcion1,"cell 0 0,grow");
+		opComisiones.add(btnOpcion2,"cell 0 0,grow");
+		opComisiones.setVisible(true);
+			
+	}
+	
+	public Runnable reloadPanel() {
+		return () -> crearPanel();
 	}
 	
 	

@@ -1,22 +1,20 @@
 package interfaze;
 
-import javax.swing.JFrame;
-import javax.swing.JDesktopPane;
 import java.awt.BorderLayout;
-import javax.swing.JMenuBar;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+
+import javax.swing.JFrame;
 import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 
 import interfaze.modulos.barraLateral;
 import interfaze.modulos.encabezado;
 import interfaze.modulos.paginaPrincipal;
-import interfaze.modulos.Pcentral.comisiones;
-
-import javax.swing.JMenuItem;
-import java.awt.Dimension;
-import java.awt.Component;
-import net.miginfocom.swing.MigLayout;
-import java.awt.FlowLayout;
 
 public class AppBase extends JFrame{
 	public AppBase() {
@@ -25,6 +23,7 @@ public class AppBase extends JFrame{
 		setTitle("Liezo");
 		setPreferredSize(new Dimension(1200, 600));
 		setMinimumSize(new Dimension(400, 300));
+		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
 		JMenuBar menuBar = new JMenuBar();
@@ -77,6 +76,21 @@ public class AppBase extends JFrame{
 	
 	
 	public static void main(String[] args) {
+		try {
+			UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+		} catch (ClassNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (InstantiationException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (UnsupportedLookAndFeelException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		AppBase appInicio = new AppBase();
 		appInicio.setVisible(true);
 	}

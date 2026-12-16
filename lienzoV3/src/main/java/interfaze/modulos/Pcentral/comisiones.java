@@ -59,4 +59,7 @@ public class comisiones extends JPanel{
 		scrollPane.setViewportView(table);
 		
 	}
+	
+	
+	
 }
