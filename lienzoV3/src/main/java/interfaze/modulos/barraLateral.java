@@ -3,15 +3,20 @@ package interfaze.modulos;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Label;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.LineBorder;
 
+import interfaze.AppBase;
 import net.miginfocom.swing.MigLayout;
 
 public class barraLateral extends JPanel {
@@ -22,41 +27,93 @@ public class barraLateral extends JPanel {
 	private JButton btnObras;
 	private JButton btnProductos;
 	private JButton btnComisiones;
+	private JButton btnUsuario;
+	private JButton btnAjustes;
 	private MigLayout migLayout;
 	private JPanel opComisiones;
+	private JPanel foto;
+	JLabel lblNomUsuario;
 	private boolean encendido = false;
+	private Consumer<String> alCambiarPanel;
 	
-	public barraLateral() {
-		
+	public barraLateral(Consumer<String> alCambiarPanel) {
+		this.alCambiarPanel = alCambiarPanel;
 		this.botones = new ArrayList<Component>();
 		
 		migLayout = new MigLayout("", "[157.00,grow]", "[30.00px][30.00px][30.00px][30.00px]");
 		setLayout(migLayout);
 		
+		foto = new JPanel();
+		foto.setPreferredSize(new Dimension(50, 50));
+		foto.setMinimumSize(new Dimension(50, 50));
+		add(foto, "cell 0 8,alignx center,aligny top");
+		
+		lblNomUsuario = new JLabel("Aqui debe de ir un nombre");
+		add(lblNomUsuario, "cell 0 8,alignx center");
+		
 		btnComisiones = new JButton("Comisiones");
 		btnComisiones.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnComisiones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				SwingUtilities.invokeLater(reloadPanel());
+				alCambiarPanel.accept("COMISIONES");
+			    SwingUtilities.invokeLater(reloadPanel());
 			}
 		});
 		
 		btnClientes = new JButton("Clientes");
 		btnClientes.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnClientes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		
 		btnMateriales = new JButton("Materiales");
 		btnMateriales.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnMateriales.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		
 		btnObras = new JButton("Obras");
 		btnObras.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnObras.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		
 		btnProductos = new JButton("Productos");
 		btnProductos.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnProductos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
+		
+		btnUsuario = new JButton("Usuarios");
+		btnUsuario.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				alCambiarPanel.accept("USUARIOS");
+			}
+		});
+		
+		btnAjustes = new JButton("Ajustes");
+		btnAjustes.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnAjustes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
+		
 		
 		botones.add(btnClientes);
 		botones.add(btnMateriales);
 		botones.add(btnObras);
 		botones.add(btnProductos);
+		botones.add(btnUsuario);
 		opcionesDeComisiones();
 		crearPanel();
 		
@@ -64,7 +121,7 @@ public class barraLateral extends JPanel {
 	
 	public void crearPanel() {
 		removeAll();
-		revalidate();
+		
 		add(btnComisiones,"cell 0 0,grow");
 		if(encendido) {
 			//System.out.println(encendido);
@@ -74,20 +131,29 @@ public class barraLateral extends JPanel {
 				add(c,"cell 0 "+pos+",grow");
 				pos++;
 			}
+			add(new Label(""),"cell 0 7,span,grow,push");
+			add(foto, "cell 0 8,alignx center,aligny top");
+			add(lblNomUsuario, "cell 0 8,alignx center");
+			add(btnAjustes,"cell 0 9,grow");
 			opComisiones.setVisible(true);
 			encendido = false;	
 		}else if(encendido == false) {
 			//System.out.println(encendido);
 			int pos = 1;
 			for(Component c : botones) {
-				repaint();
 				add(c,"cell 0 "+pos+",grow");
 				pos++;
 			}
+			add(new Label(""),"cell 0 7,span,grow,push");
+			add(foto, "cell 0 8,alignx center,aligny top");
+			add(lblNomUsuario, "cell 0 8,alignx center");
+			add(btnAjustes,"cell 0 9,span,grow");
 			opComisiones.setVisible(false);
 			encendido = true;
 		}
+		
 		repaint();
+		revalidate();
 	}
 	
 	

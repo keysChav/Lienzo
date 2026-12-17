@@ -6,6 +6,9 @@ public class usuario {
 	private String nombre_usuario;
 	private String password_hash;
 	
+	public usuario() {
+	}
+	
 	public usuario(int id_usuario, String nombre_usuario, String password_hash) {
 		this.id_usuario = id_usuario;
 		this.nombre_usuario = nombre_usuario;

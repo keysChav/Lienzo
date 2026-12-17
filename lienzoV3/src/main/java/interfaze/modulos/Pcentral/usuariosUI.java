@@ -1,21 +1,31 @@
 package interfaze.modulos.Pcentral;
 
-import javax.swing.JPanel;
+import java.awt.BorderLayout;
 import java.awt.Dimension;
-import net.miginfocom.swing.MigLayout;
-import javax.swing.JScrollPane;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import java.awt.FlowLayout;
-import javax.swing.SwingConstants;
-import javax.swing.BoxLayout;
+import javax.swing.table.DefaultTableModel;
 
-public class comisiones extends JPanel{
-	private JTable table;
+import dao.usuario.usuario;
+import dao.usuario.usuarioControl;
+import net.miginfocom.swing.MigLayout;
+
+public class usuariosUI extends JPanel{
+
+    private JTable table;
+	private DefaultTableModel tablemodel;
 	private JTextField textField;
-	public comisiones() {
-		setPreferredSize(new Dimension(900, 600));
+
+    public usuariosUI() {
+    	setPreferredSize(new Dimension(900, 600));
 		setLayout(new MigLayout("", "[18.00][843.00,grow,fill][]", "[29.00][37.00][488.00]"));
 		
 		JPanel barraBusqueda = new JPanel();
@@ -57,9 +67,38 @@ public class comisiones extends JPanel{
 		
 		table = new JTable();
 		scrollPane.setViewportView(table);
-		
-	}
-	
-	
-	
+    }
+
+    public void CargarTabla() {
+    	
+    	String[] identificadores = {"id", "nombre"};
+        tablemodel = new DefaultTableModel(identificadores, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        table = new JTable(tablemodel);
+    	
+        tablemodel.setRowCount(0);
+
+        try {
+            List<usuario> lista = new usuarioControl().mostrarTodos();
+            for (usuario u : lista) {
+                Object[] fila = {
+                    u.getId_usuario(),
+                    u.getNombre_usuario()
+                };
+                tablemodel.addRow(fila);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            
+        }
+    }
+    
+    public JTable getTable() {
+    	return table;
+    }
 }

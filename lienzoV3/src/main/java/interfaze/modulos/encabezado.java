@@ -1,22 +1,29 @@
 package interfaze.modulos;
 
-import javax.swing.JPanel;
-import java.awt.Dimension;
-import javax.swing.JSeparator;
-import net.miginfocom.swing.MigLayout;
-import javax.swing.JLabel;
-import javax.swing.JButton;
-import javax.swing.JPopupMenu;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.BoxLayout;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
+import javax.swing.Timer;
+
+import net.miginfocom.swing.MigLayout;
 
 public class encabezado extends JPanel{
+	
+	private JLabel lblHora;
+	private JLabel lblReloj;
  
 	public encabezado() {
 		setPreferredSize(new Dimension(1150, 60));
-		setLayout(new MigLayout("", "[13.00px][66.00][240.00][][][][][][][][][][][][][][][][][][][][][grow][]", "[58.00px]"));
+		setLayout(new MigLayout("", "[13.00px][66.00][240.00][][grow][]", "[58.00px]"));
 		
 		JPanel foto = new JPanel();
 		foto.setPreferredSize(new Dimension(50, 50));
@@ -37,9 +44,9 @@ public class encabezado extends JPanel{
 		popupMenu.setMinimumSize(new Dimension(30, 23));
 		addPopup(notificaciones, popupMenu);
 		
-		JLabel lblNewLabel = new JLabel("Aqui debe de ir la hora");
-		add(lblNewLabel, "cell 24 0,alignx trailing");
+		lblHora = new JLabel("Aqui debe de ir la hora");
 		
+		iniciarReloj();
 	}
 	private static void addPopup(Component component, final JPopupMenu popup) {
 		component.addMouseListener(new MouseAdapter() {
@@ -57,5 +64,20 @@ public class encabezado extends JPanel{
 				popup.show(e.getComponent(), e.getX(), e.getY());
 			}
 		});
+	}
+
+	
+
+	private void iniciarReloj() {
+	    
+	    DateTimeFormatter formato = DateTimeFormatter.ofPattern("HH:mm:ss a");
+	    
+	    Timer timer = new Timer(1000, e -> {
+	    	lblHora.setText(LocalDateTime.now().format(formato));
+	    }); 
+	    timer.setInitialDelay(0);
+	    timer.start();
+	    
+	    add(lblHora, "cell 24 0,alignx trailing");
 	}
 }

@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -77,15 +78,33 @@ public class usuarioControl implements usuarioDAO {
 	}
 
 	@Override
-	public List<usuario> mostrarTodos(usuario usuario) throws SQLException {
-		return null;
+	public List<usuario> mostrarTodos() throws SQLException {
+	    String sql = "SELECT * FROM usuarios";
+	    List<usuario> lista = new ArrayList<>();
+
+	    try (Connection conn = this.conn.conectar();
+	         PreparedStatement pstmt = conn.prepareStatement(sql);
+	         ResultSet rs = pstmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            usuario u = new usuario();
+	            u.setId_usuario(rs.getInt("id_usuario"));
+	            u.setNombre_usuario(rs.getString("nombre_usuario"));
+	            lista.add(u);
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        throw e;
+	    }
+
+	    return lista;
 	}
 	
 	private usuario mapearUsuario(ResultSet rs) throws SQLException {
         return new usuario(
             rs.getInt("id"),
             rs.getString("nombre"),
-            rs.getString("correo")
+            rs.getString("contraseña")
         );
     }
 	

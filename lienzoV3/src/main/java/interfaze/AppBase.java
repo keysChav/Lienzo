@@ -1,22 +1,32 @@
 package interfaze;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
+import java.awt.Label;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
+import javax.swing.Box;
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 
 import interfaze.modulos.barraLateral;
-import interfaze.modulos.encabezado;
-import interfaze.modulos.paginaPrincipal;
+import interfaze.modulos.Pcentral.comisionesUI;
+import interfaze.modulos.Pcentral.usuariosUI;
 
 public class AppBase extends JFrame{
+	private JPanel panelCentro;
+	private Label lblHora;
+	
 	public AppBase() {
 		setSize(new Dimension(1200, 800));
 		getContentPane().setPreferredSize(new Dimension(1200, 800));
@@ -53,14 +63,24 @@ public class AppBase extends JFrame{
 		JMenu mnNewMenu_4 = new JMenu("New menu");
 		menuBar.add(mnNewMenu_4);
 		
-		JPanel PanelEste = new JPanel();
-		getContentPane().add(PanelEste, BorderLayout.WEST);
-		PanelEste.add(new barraLateral());
+		JButton btnNotificaciones = new JButton("Not");
+		btnNotificaciones.setMinimumSize(new Dimension(60, 23));
+		btnNotificaciones.setMaximumSize(new Dimension(60, 23));
+		btnNotificaciones.setPreferredSize(new Dimension(60, 23));
 		
-		JPanel panelNorte = new JPanel();
-		getContentPane().add(panelNorte, BorderLayout.NORTH);
-		panelNorte.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
-		panelNorte.add(new encabezado());
+		lblHora = new Label();
+		lblHora.setAlignment(Label.RIGHT);
+		menuBar.add(Box.createHorizontalGlue());
+		menuBar.add(btnNotificaciones);
+		menuBar.add(lblHora);
+		
+		//Panel Oeste
+		barraLateral barra = new barraLateral(this::mostrarPanel);
+		getContentPane().add(barra, BorderLayout.WEST);
+		
+		//panelNorte
+		//encabezado encabezado = new encabezado();
+		//getContentPane().add(encabezado, BorderLayout.NORTH);
 		
 		JPanel panelSur = new JPanel();
 		getContentPane().add(panelSur, BorderLayout.SOUTH);
@@ -68,9 +88,14 @@ public class AppBase extends JFrame{
 		JPanel panelOeste = new JPanel();
 		getContentPane().add(panelOeste, BorderLayout.EAST);
 		
-		JPanel panelCentro = new JPanel();
+		panelCentro = new JPanel();
+		panelCentro.setLayout(new CardLayout());
 		getContentPane().add(panelCentro, BorderLayout.CENTER);
-		panelCentro.add(new paginaPrincipal());
+		//Agregar los modulos al panel centarl
+		panelCentro.add(new comisionesUI(),"COMISIONES");
+		panelCentro.add(new usuariosUI(),"USUARIOS");
+		
+		iniciarReloj();
 	}
 	
 	
@@ -93,6 +118,22 @@ public class AppBase extends JFrame{
 		}
 		AppBase appInicio = new AppBase();
 		appInicio.setVisible(true);
+	}
+	
+	private void iniciarReloj() {
+	    DateTimeFormatter formato = DateTimeFormatter.ofPattern("HH:mm:ss a");
+	    
+	    Timer timer = new Timer(1000, e -> {
+	    	lblHora.setText(LocalDateTime.now().format(formato));
+	    }); 
+	    timer.setInitialDelay(0);
+	    timer.start();
+	    
+	}
+	
+	public void mostrarPanel(String nombre) {
+	    CardLayout cl = (CardLayout) panelCentro.getLayout();
+	    cl.show(panelCentro, nombre);
 	}
 	
 }

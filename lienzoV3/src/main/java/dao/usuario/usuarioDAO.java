@@ -9,7 +9,7 @@ public interface usuarioDAO {
 	public boolean actualizarUsuario(usuario usuario) throws SQLException;
 	public boolean borrarUsuario(usuario usuario) throws SQLException;
 	public Optional<usuario> obtenerPorId(usuario usuario) throws SQLException;
-	List<usuario> mostrarTodos(usuario usuario) throws SQLException;
+	List<usuario> mostrarTodos() throws SQLException;
 	
 
 }
