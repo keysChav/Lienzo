@@ -9,22 +9,30 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import java.awt.FlowLayout;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.BoxLayout;
 import java.awt.Component;
 import java.awt.Cursor;
 import javax.swing.JLabel;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+import java.util.function.Consumer;
+import java.awt.event.ActionEvent;
 
 public class comisionesUI extends JPanel{
 	private JTable table;
 	private DefaultTableModel tablemodel;
 	private JTextField textField;
+	public boolean encendido = true;
+	private Consumer<String> alCambiarPanel;
+	private Runnable alAbrirFormulario;
 	
 	
-	public comisionesUI() {
+	public comisionesUI(Consumer<String> alCambiarPanel, Runnable alAbrirFormulario) {
+		this.alCambiarPanel = alCambiarPanel;
 		setPreferredSize(new Dimension(900, 600));
-		setLayout(new MigLayout("", "[18.00][843.00,fill][843.00,fill][]", "[47.00][][29.00][][37.00][488.00]"));
+		setLayout(new MigLayout("", "[18.00][843.00][843.00,fill][]", "[47.00][][29.00][][37.00,fill][488.00]"));
 		
 		JLabel lblNewLabel = new JLabel("Comisiones");
 		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 15));
@@ -37,23 +45,23 @@ public class comisionesUI extends JPanel{
 		JPanel barraBusqueda = new JPanel();
 		barraBusqueda.setName("");
 		barraBusqueda.setToolTipText("");
-		add(barraBusqueda, "cell 1 2 2 1");
+		add(barraBusqueda, "flowx,cell 1 2 2 1");
 		barraBusqueda.setLayout(new BoxLayout(barraBusqueda, BoxLayout.X_AXIS));
 		
 		textField = new JTextField();
 		textField.setToolTipText("Ingresa una comision");
-		textField.setPreferredSize(new Dimension(50, 20));
+		textField.setPreferredSize(new Dimension(130, 20));
 		textField.setMinimumSize(new Dimension(40, 20));
 		barraBusqueda.add(textField);
 		textField.setColumns(10);
 		
-		JButton btnNewButton_5 = new JButton("New button");
-		barraBusqueda.add(btnNewButton_5);
-		
-		JLabel lblcrearComision = new JLabel("Crear Comision");
-		add(lblcrearComision, "flowx,cell 1 3");
-		
 		JButton btnCrear = new JButton("Crear comision");
+		btnCrear.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		btnCrear.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				SwingUtilities.invokeLater(alAbrirFormulario);
+			}
+		});
 		add(btnCrear, "flowx,cell 1 4");
 		
 		JScrollPane scrollPane = new JScrollPane();
@@ -62,11 +70,9 @@ public class comisionesUI extends JPanel{
 		table = new JTable();
 		scrollPane.setViewportView(table);
 		
-		JButton btnNewButton_1 = new JButton("Actualizar comision");
-		add(btnNewButton_1, "cell 1 4");
+		JButton btnBuscar = new JButton("Buscar");
+		add(btnBuscar, "cell 1 4,alignx center");
 		
-		JLabel lblActComision = new JLabel("Actualizar comision");
-		add(lblActComision, "cell 1 3");
 	}
 	
 	public void CargarTabla() {
@@ -76,6 +82,10 @@ public class comisionesUI extends JPanel{
 		
 	}
 	
+	public void abrirCrearComision() {
+		alAbrirFormulario.run();
+	}
+
 	
 	
 }

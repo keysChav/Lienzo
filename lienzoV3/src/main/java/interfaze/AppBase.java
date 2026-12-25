@@ -15,17 +15,23 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
+import com.jgoodies.looks.plastic.PlasticXPLookAndFeel;
 
 import interfaze.modulos.barraLateral;
+import interfaze.modulos.POeste.formularioComisiones;
+import interfaze.modulos.Pcentral.clientesUI;
 import interfaze.modulos.Pcentral.comisionesUI;
 import interfaze.modulos.Pcentral.usuariosUI;
 
 public class AppBase extends JFrame{
 	private JPanel panelCentro;
 	private Label lblHora;
+	private JPanel panelOeste;
+	private formularioComisiones formulario;
 	
 	public AppBase() {
 		setSize(new Dimension(1200, 800));
@@ -35,6 +41,8 @@ public class AppBase extends JFrame{
 		setMinimumSize(new Dimension(400, 300));
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		
 		
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
@@ -74,8 +82,13 @@ public class AppBase extends JFrame{
 		menuBar.add(btnNotificaciones);
 		menuBar.add(lblHora);
 		
+		//========= instancia de los paneles de comisiones
+		comisionesUI comisionesUI = new comisionesUI(this::mostrarPanelCentro,() -> mostrarPanelOeste("FORMULARIO_COMISIONES"));
+		usuariosUI usuariosUI = new usuariosUI();
+		clientesUI clientesUI = new clientesUI(this::mostrarPanelCentro, null);
+		
 		//Panel Oeste
-		barraLateral barra = new barraLateral(this::mostrarPanel);
+		barraLateral barra = new barraLateral(this::mostrarPanelCentro);
 		getContentPane().add(barra, BorderLayout.WEST);
 		
 		//panelNorte
@@ -85,40 +98,23 @@ public class AppBase extends JFrame{
 		JPanel panelSur = new JPanel();
 		getContentPane().add(panelSur, BorderLayout.SOUTH);
 		
-		JPanel panelOeste = new JPanel();
+		//Panel oeste
+		panelOeste = new JPanel(new CardLayout());
+		panelOeste.setVisible(false);
 		getContentPane().add(panelOeste, BorderLayout.EAST);
 		
 		panelCentro = new JPanel();
 		panelCentro.setLayout(new CardLayout());
 		getContentPane().add(panelCentro, BorderLayout.CENTER);
 		//Agregar los modulos al panel centarl
-		panelCentro.add(new comisionesUI(),"COMISIONES");
-		panelCentro.add(new usuariosUI(),"USUARIOS");
+		
+		panelCentro.add(comisionesUI,"COMISIONES");
+		panelCentro.add(usuariosUI,"USUARIOS");
+		panelCentro.add(clientesUI,"CLIENTES");
 		
 		iniciarReloj();
 	}
 	
-	
-	
-	public static void main(String[] args) {
-		try {
-			UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
-		} catch (ClassNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (InstantiationException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (UnsupportedLookAndFeelException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		AppBase appInicio = new AppBase();
-		appInicio.setVisible(true);
-	}
 	
 	private void iniciarReloj() {
 	    DateTimeFormatter formato = DateTimeFormatter.ofPattern("HH:mm:ss a");
@@ -131,9 +127,36 @@ public class AppBase extends JFrame{
 	    
 	}
 	
-	public void mostrarPanel(String nombre) {
+	public void mostrarPanelCentro(String nombre) {
 	    CardLayout cl = (CardLayout) panelCentro.getLayout();
 	    cl.show(panelCentro, nombre);
+	    getContentPane().revalidate();
+	    getContentPane().repaint();
+	}
+	
+	public void mostrarPanelOeste(String nombre) {
+		CardLayout cl = (CardLayout) panelOeste.getLayout();
+		cl.show(panelOeste, nombre);
+		panelOeste.setVisible(true);
+		getContentPane().revalidate();
+		getContentPane().repaint();
+	}
+
+	public void ocultarPanelOeste() {
+		panelOeste.setVisible(false);
+		getContentPane().revalidate();
+		getContentPane().repaint();
+	}
+	
+	public static void main(String[] args) {
+		try {
+			UIManager.setLookAndFeel(new PlasticXPLookAndFeel());
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		AppBase appInicio = new AppBase();
+		appInicio.setVisible(true);
 	}
 	
 }

@@ -26,7 +26,7 @@ public class encabezado extends JPanel{
 		setLayout(new MigLayout("", "[13.00px][66.00][240.00][][grow][]", "[58.00px]"));
 		
 		JPanel foto = new JPanel();
-		foto.setPreferredSize(new Dimension(50, 50));
+		foto.setPreferredSize(new Dimension(50, 51));
 		foto.setMinimumSize(new Dimension(50, 50));
 		add(foto, "cell 1 0,alignx center,aligny top");
 		

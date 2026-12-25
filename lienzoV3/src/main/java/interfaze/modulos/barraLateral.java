@@ -51,19 +51,20 @@ public class barraLateral extends JPanel {
 		lblNomUsuario = new JLabel("Aqui debe de ir un nombre");
 		add(lblNomUsuario, "cell 0 8,alignx center");
 		
-		btnComisiones = new JButton("Comisiones");
+		btnComisiones = new JButton("Clientes");
 		btnComisiones.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnComisiones.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				alCambiarPanel.accept("COMISIONES");
+				alCambiarPanel.accept("CLIENTES");
 			    SwingUtilities.invokeLater(reloadPanel());
 			}
 		});
 		
-		btnClientes = new JButton("Clientes");
+		btnClientes = new JButton("Clientes IDN");
 		btnClientes.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnClientes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				alCambiarPanel.accept("CLIENTES");
 				
 			}
 		});

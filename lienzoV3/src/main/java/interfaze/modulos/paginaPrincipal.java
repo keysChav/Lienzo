@@ -62,7 +62,7 @@ public class paginaPrincipal extends JPanel{
 		
 		table = new JTable();
 		scrollPane.setViewportView(table);
-		
+		 
 	}
 	
 	
