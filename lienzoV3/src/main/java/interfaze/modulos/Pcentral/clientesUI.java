@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
 import net.miginfocom.swing.MigLayout;
@@ -28,6 +29,7 @@ public class clientesUI extends JPanel{
 	
 	
 	public clientesUI(Consumer<String> alCambiarPanel, Runnable alAbrirFormulario) {
+		
 		this.alCambiarPanel = alCambiarPanel;
 		setPreferredSize(new Dimension(900, 600));
 		setLayout(new MigLayout("", "[18.00][843.00,fill][843.00][]", "[47.00][][][46.00][488.00,grow]"));
@@ -45,12 +47,19 @@ public class clientesUI extends JPanel{
 		textField.setColumns(10);
 		
 		JButton btnCrearCliente = new JButton("Crear cliente");
+		btnCrearCliente.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				SwingUtilities.invokeLater(alAbrirFormulario);
+				
+			}
+		});
 		add(btnCrearCliente, "flowx,cell 1 3");
 		
 		JButton btnCrear = new JButton("Crear comision");
 		btnCrear.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//SwingUtilities.invokeLater(alAbrirFormulario);
+				
 			}
 		});
 		add(btnCrear, "cell 1 3");

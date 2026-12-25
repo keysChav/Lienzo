@@ -22,6 +22,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 import com.jgoodies.looks.plastic.PlasticXPLookAndFeel;
 
 import interfaze.modulos.barraLateral;
+import interfaze.modulos.POeste.formularioClientes;
 import interfaze.modulos.POeste.formularioComisiones;
 import interfaze.modulos.Pcentral.clientesUI;
 import interfaze.modulos.Pcentral.comisionesUI;
@@ -82,10 +83,13 @@ public class AppBase extends JFrame{
 		menuBar.add(btnNotificaciones);
 		menuBar.add(lblHora);
 		
+		//instancia de formularios
+		formularioClientes formularioClientes = new formularioClientes();
+		
 		//========= instancia de los paneles de comisiones
-		comisionesUI comisionesUI = new comisionesUI(this::mostrarPanelCentro,() -> mostrarPanelOeste("FORMULARIO_COMISIONES"));
+		comisionesUI comisionesUI = new comisionesUI(this::mostrarPanelCentro,() -> mostrarPanelCentro("FORMULARIO_CLIENTES"));
 		usuariosUI usuariosUI = new usuariosUI();
-		clientesUI clientesUI = new clientesUI(this::mostrarPanelCentro, null);
+		clientesUI clientesUI = new clientesUI(this::mostrarPanelCentro, () -> mostrarPanelCentro("FORMULARIO_CLIENTES"));
 		
 		//Panel Oeste
 		barraLateral barra = new barraLateral(this::mostrarPanelCentro);
@@ -111,6 +115,7 @@ public class AppBase extends JFrame{
 		panelCentro.add(comisionesUI,"COMISIONES");
 		panelCentro.add(usuariosUI,"USUARIOS");
 		panelCentro.add(clientesUI,"CLIENTES");
+		panelCentro.add(formularioClientes,"FORMULARIO_CLIENTES");
 		
 		iniciarReloj();
 	}
